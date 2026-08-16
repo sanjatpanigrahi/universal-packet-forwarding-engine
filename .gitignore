@@ -1,0 +1,11 @@
+build/
+generated/
+__pycache__/
+*.py[cod]
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.uf2
+*.map

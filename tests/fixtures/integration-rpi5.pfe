@@ -1,0 +1,13 @@
+format=pfe-config-v1
+name=integration-rpi5
+hardware=raspberry-pi-5
+node_id=1
+epoch=1
+bind=127.0.0.1
+data_port=19201
+control_port=19301
+serial_path=
+serial_baud=115200
+serial_endpoint=1
+peer=2,127.0.0.1,19202
+route=1,100,7,0,42,2,9,255,0

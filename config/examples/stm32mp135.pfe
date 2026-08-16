@@ -1,0 +1,17 @@
+# Generated-style example for STM32MP135F-DK Linux
+format=pfe-config-v1
+name=pfe-stm32mp135-gateway
+hardware=stm32mp135
+node_id=4
+epoch=1
+bind=0.0.0.0
+data_port=9204
+control_port=9304
+serial_path=
+serial_baud=115200
+serial_endpoint=1
+peer=1,127.0.0.1,9201
+peer=2,127.0.0.1,9202
+peer=3,127.0.0.1,9203
+route=1,20,65535,1,100,1,1,255,0
+route=2,50,65535,1,102,2,1,1,0

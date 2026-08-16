@@ -1,0 +1,17 @@
+# Generated-style example for Raspberry Pi 5
+format=pfe-config-v1
+name=pfe-rpi5-hub
+hardware=raspberry-pi-5
+node_id=1
+epoch=1
+bind=0.0.0.0
+data_port=9201
+control_port=9301
+serial_path=
+serial_baud=115200
+serial_endpoint=1
+peer=2,127.0.0.1,9202
+peer=3,127.0.0.1,9203
+peer=4,127.0.0.1,9204
+route=1,20,65535,1,100,2,1,255,0
+route=2,30,65535,1,100,3,1,2,0

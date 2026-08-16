@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/pfe/project.schema.json",
+  "title": "PFE configuration project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "epoch", "nodes", "routes"],
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "version": {"const": 1},
+    "epoch": {"type": "integer", "minimum": 1, "maximum": 4294967295},
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "routes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/route"}
+    }
+  },
+  "$defs": {
+    "u16": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key", "name", "hardware", "node_id", "host", "bind",
+        "data_port", "control_port", "serial_path", "serial_baud",
+        "serial_endpoint", "hub_node", "heartbeat_ms", "features"
+      ],
+      "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "hardware": {
+          "enum": [
+            "raspberry-pi-5",
+            "raspberry-pi-4",
+            "beaglebone-black",
+            "stm32mp135",
+            "raspberry-pi-pico-rp2040",
+            "frdm-k64f",
+            "msp430fr5994-launchpad",
+            "nexys-a7-microblaze"
+          ]
+        },
+        "node_id": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "host": {"type": "string"},
+        "bind": {"type": "string"},
+        "data_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "control_port": {"type": "integer", "minimum": 0, "maximum": 65535},
+        "serial_path": {"type": "string"},
+        "serial_baud": {"type": "integer", "minimum": 300, "maximum": 4000000},
+        "serial_endpoint": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "hub_node": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "heartbeat_ms": {"type": "integer", "minimum": 0, "maximum": 86400000},
+        "features": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "can", "dual-ethernet", "ethernet", "fpga", "gpio",
+              "i2c", "pcie", "pru", "spi", "uart"
+            ]
+          }
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "owner_node", "route_id", "source_node", "source_endpoint",
+        "protocol", "destination_service", "egress_node",
+        "egress_endpoint", "qos_override", "flags"
+      ],
+      "properties": {
+        "owner_node": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "route_id": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "source_node": {"$ref": "#/$defs/u16"},
+        "source_endpoint": {"$ref": "#/$defs/u16"},
+        "protocol": {
+          "enum": [
+            "ANY", "RAW", "UART", "SPI", "I2C", "CAN", "CAN_FD",
+            "GPIO", "MODBUS_RTU", "MODBUS_TCP", "ETHERNET", "IPV4",
+            "IPV6", "CUSTOM"
+          ]
+        },
+        "destination_service": {"$ref": "#/$defs/u16"},
+        "egress_node": {"type": "integer", "minimum": 1, "maximum": 65534},
+        "egress_endpoint": {"type": "integer", "minimum": 0, "maximum": 65534},
+        "qos_override": {
+          "enum": ["REALTIME", "COMMAND", "TELEMETRY", "BULK", "MIRROR", "KEEP"]
+        },
+        "flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"enum": ["DROP", "MIRROR"]}
+        }
+      }
+    }
+  }
+}

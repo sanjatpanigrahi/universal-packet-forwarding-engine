@@ -1,0 +1,17 @@
+# Generated-style example for BeagleBone Black
+format=pfe-config-v1
+name=pfe-beaglebone-edge
+hardware=beaglebone-black
+node_id=3
+epoch=1
+bind=0.0.0.0
+data_port=9203
+control_port=9303
+serial_path=
+serial_baud=115200
+serial_endpoint=1
+peer=1,127.0.0.1,9201
+peer=2,127.0.0.1,9202
+peer=4,127.0.0.1,9204
+route=1,20,65535,1,100,4,1,255,0
+route=2,40,65535,1,101,1,1,255,2

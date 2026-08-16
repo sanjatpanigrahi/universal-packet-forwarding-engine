@@ -1,0 +1,17 @@
+# Generated-style example for Raspberry Pi 4
+format=pfe-config-v1
+name=pfe-rpi4-edge
+hardware=raspberry-pi-4
+node_id=2
+epoch=1
+bind=0.0.0.0
+data_port=9202
+control_port=9302
+serial_path=
+serial_baud=115200
+serial_endpoint=1
+peer=1,127.0.0.1,9201
+peer=3,127.0.0.1,9203
+peer=4,127.0.0.1,9204
+route=1,20,65535,1,100,3,1,255,0
+route=2,1,65535,65535,200,4,1,255,0
